@@ -3,15 +3,17 @@ name: CICD
 on: 
  workflow_dispatch: 
 
- Jobs:
- code: 
+ jobs:
+   code: 
   runs-on: ubuntu-latest
   steps: 
-  - name: Clone the code
-    run: echo "Cloning the code"
+    - name: Clone the code
+      run: echo "Cloning the code"
   build:
     runs-on: ubuntu-latest
-    run: echo "Building using docker"
+    steps:
+      - name: Build using docker
+        run: echo "Building using docker"
   test:
      runs-on: ubuntu-latest
      steps:
