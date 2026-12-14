@@ -1,12 +1,19 @@
+# Workflow
 name: Hello
 
+# On tells when the workflow should run
 on:
   workflow_dispatch:
 
+# Jobs tell what the workflow should do
 jobs:
+  # First job
   say-hello:
+
+    # Creates an ephemeral container
     runs-on: ubuntu-latest
 
+    # Steps define the tasks to execute
     steps:
       - name: Say hello to everyone
         run: echo "Hello Dosto"
