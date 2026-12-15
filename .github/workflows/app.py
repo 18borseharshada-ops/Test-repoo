@@ -1,4 +1,3 @@
-# this code is from https://www.programiz.com/python-programming/examples/leap-year
 # Python program to check if year is a leap year or not
 
 year = 2000
