@@ -1,22 +1,18 @@
-# Source: https://www.programiz.com/python-programming/examples/leap-year
-# Python program to check if year is a leap year or not
+# source: https://www.programiz.com/python-programming/examples/area-triangle#google_vignette
+# Python Program to find the area of triangle
 
-year = 2000
+a = 5
+b = 6
+c = 7
 
-# To get year (integer input) from the user
-# year = int(input("Enter a year: "))
+# Uncomment below to take inputs from the user
+# a = float(input('Enter first side: '))
+# b = float(input('Enter second side: '))
+# c = float(input('Enter third side: '))
 
-# divided by 100 means century year (ending with 00)
-# century year divided by 400 is leap year
-if (year % 400 == 0) and (year % 100 == 0):
-    print("{0} is a leap year".format(year))
+# calculate the semi-perimeter
+s = (a + b + c) / 2
 
-# not divided by 100 means not a century year
-# year divided by 4 is a leap year
-elif (year % 4 ==0) and (year % 100 != 0):
-    print("{0} is a leap year".format(year))
-
-# if not divided by both 400 (century year) and 4 (not century year)
-# year is not leap year
-else:
-    print("{0} is not a leap year".format(year))
+# calculate the area
+area = (s*(s-a)*(s-b)*(s-c)) ** 0.5
+print('The area of the triangle is %0.2f' %area)
