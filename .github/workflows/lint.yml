@@ -3,17 +3,23 @@
 # the linter will check if the syntax, format, indentation, (linting) is correct or not
 name: auuto linter
 
-on: 
-  push: 
-    paths: "*.py"
+on:
+  push:
+    paths:
+      - '**.py'
 
 jobs:
   code:
-     runs-on: ubuntu-latest
-     steps:
-       # this step will automatically clone the code of the current branch into the runner    
-       - name: checkout/clone the code
-         uses: action/checkout@v7
-      # this step will install linting tool
-      - name: install linter 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v7
+
+      - name: Install linter
         run: pip install ruff
+
+      - name: Run Ruff linter
+        run: ruff check .
+
+      - name: Check formatting
+        run: ruff format --check .
