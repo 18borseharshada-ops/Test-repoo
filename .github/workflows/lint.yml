@@ -1,0 +1,16 @@
+# what is the goal for your workflow
+# goal: whenever someone changes the paython code
+# the linter will check if the syntax, format, indentation, (linting) is correct or not
+name: auuto linter
+
+on: 
+  push: 
+    paths: "*.py"
+
+jobs:
+   code: 
+     runs-on: ubuntu-latest
+     steps:
+       # this step will automatically clone the code of the current branch into the runner    
+       - name: checkout/clone the code
+         uses: action/checkout@v7
