@@ -1,7 +1,7 @@
 # what is the goal for your workflow
 # goal: whenever someone changes the paython code
 # the linter will check if the syntax, format, indentation, (linting) is correct or not
-name: auuto linter
+name: auto linter
 
 on:
   push:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Checkout the code
         uses: actions/checkout@v7
-
+      # this tool will install inting tool
       - name: Install linter
         run: pip install ruff
 
@@ -23,3 +23,6 @@ jobs:
 
       - name: Check formatting
         run: ruff format --check .
+       # this step will run the linter
+      - name: Check the file for linting
+        run: ruff check . 
